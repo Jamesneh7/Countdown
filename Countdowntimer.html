@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <div class="container">
+        <h1>Countdown Timer</h1>
+         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz5KDN70mYFo7de41riZmT-KJuHFCu3QMfAw&s" alt="" width="55px ">
+
+        <div class="time-inputs">
+            <input type="number" id="hours" placeholder="HH" min="0">
+            <span>:</span>
+            <input type="number" id="minutes" placeholder="MM" min="0" max="59" onkeyup="countDown()">
+            <span>:</span>
+            <input type="number" id="seconds" placeholder="SS" min="0" max="59" onkeyup="countDown()">
+        </div>
+
+        <div class="buttons">
+            <button id="startBtn" onclick="">Start</button>
+            <button id="pause">Pause</button>
+            <button id="reset">Reset</button>
+        </div>
+
+        <p id="display">00:00:00</p>
+
+  
+    </div>
+
+    <script>
+        let timer;
+        let totalSeconds =0
+        const countDown=()=>{
+            if (document.getElementById("minutes").value > 59  ){
+                alert("invalid number entered ");
+            
+                minutes.value = ""
+
+            } if (document.getElementById("seconds").value >59 ){
+                     alert("invalid number entered ")
+                     seconds.value = ""
+                }
+
+       
+        }
+
+        function updateDisplay() {
+            let hrs = Math.floor(totalSeconds / 3600);
+            let mins = Math.floor((totalSeconds % 3600) / 60);
+            let secs = totalSeconds % 60;
+
+            display.textContent =
+                String(hrs).padStart(2, '0') + ":" +
+                String(mins).padStart(2, '0') + ":" +
+                String(secs).padStart(2, '0');
+
+          
+        }
+
+        startBtn.onclick = () => {
+            const h = parseInt(document.getElementById("hours").value) || 0;
+            const m = parseInt(document.getElementById("minutes").value) || 0;
+            const s = parseInt(document.getElementById("seconds").value) || 0;
+
+            totalSeconds = h * 3600 + m * 60 + s;
+
+            if (totalSeconds <= 0) return;
+
+            clearInterval(timer);
+
+            timer = setInterval(() => {
+                if (totalSeconds > 0) {
+                    totalSeconds--;
+                    hours.value = ""
+                     minutes.value = ""
+                     seconds.value = ""
+                    updateDisplay();
+                } else {
+                    clearInterval(timer);
+                    alarm.play(); 
+                   
+                }
+            }, 1000);
+        };
+        // const pauseTime=()=> {
+        //     clearInterval(timer);
+        // }
+        // const resetTime=()=> {
+        //     pauseTime();
+        //     seconds..value= "";
+        //     minutes.value=""
+        //     hours.value=""
+           
+      //  }
+
+         
+    </script>
+</body>
+</html>
